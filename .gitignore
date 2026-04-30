@@ -1,0 +1,12 @@
+# AutoHotkey compiled executables
+*.exe
+
+# OS junk
+Thumbs.db
+Desktop.ini
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
