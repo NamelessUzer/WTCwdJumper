@@ -27,9 +27,11 @@
         return
     }
 
-    ; 5) 触发 TC 中"复制当前活动面板路径到剪贴板"的快捷键
-    ;    !!! 把 ^!p 改成你在 TC 里绑定的那个快捷键（示例：Ctrl+Alt+P）
-    Send("^!p")
+    ; 5) 向 TC 发送内部命令 cm_CopySrcPathToClip (2029)
+    ;    无需用户在 TC 中配置任何快捷键，开箱即用
+    ;    WM_USER + 51 = 0x433, wParam = 命令编号
+    PostMessage(0x433, 2029, 0, , tcHwnd)
+    Sleep(100)
 
     ; 6) 等待剪贴板中出现路径数据
     if !ClipWait(1) {
